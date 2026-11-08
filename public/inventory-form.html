@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Add comics</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <a class="back-link" href="/inventory">&larr; Inventory</a>
+      <header class="top">
+        <div>
+          <h1 id="pageTitle">Add comics</h1>
+          <div class="subtitle" id="pageSubtitle">Add copies of an issue. Adding an issue you already have adds more copies of it.</div>
+        </div>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+      <div class="success-banner" id="success"></div>
+
+      <div class="card">
+        <form class="stacked" id="form" autocomplete="off">
+          <label>
+            Series
+            <input type="text" name="series" id="series" required maxlength="64" list="seriesList" placeholder="e.g. The Amazing Spider-Man" />
+            <datalist id="seriesList"></datalist>
+          </label>
+
+          <label>
+            Publisher
+            <input type="text" name="publisher" id="publisher" required maxlength="64" list="publisherList" placeholder="e.g. Marvel" />
+            <datalist id="publisherList"></datalist>
+            <span class="hint" id="publisherHint"></span>
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Issue #
+              <input type="number" name="issue" id="issue" required step="1" inputmode="numeric" placeholder="e.g. 129" />
+            </label>
+
+            <label>
+              Box
+              <input type="text" name="box" id="box" required maxlength="1" pattern="[A-Za-z0-9]" title="A single letter or digit" placeholder="e.g. A" class="box-input" />
+            </label>
+
+            <label>
+              <span id="copiesLabel">Copies to add</span>
+              <input type="number" name="copies" id="copies" required min="1" max="100" step="1" value="1" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="submitBtn" data-next="another">Add &amp; add another</button>
+            <button class="btn" type="submit" id="finishBtn" data-next="finish">Add &amp; finish</button>
+            <a class="btn" href="/inventory">Cancel</a>
+            <button class="btn danger" type="button" id="deleteBtn" style="display:none">Delete</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/inventory-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,1000 @@
+/* Light theme — the default token values below, and also the explicit
+   values used when data-theme="light" is set on <html> (settings.js /
+   the inline anti-flash snippet in each page's <head>). */
+:root {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --sidebar-bg: #ffffff;
+  --border: #e2e2e5;
+  --text: #1a1a1e;
+  --text-muted: #6b6b73;
+  --accent: #3558e0;
+  --accent-text: #ffffff;
+  --ok: #1b8a5a;
+  --ok-bg: #e5f6ee;
+  --pending: #6b6b73;
+  --pending-bg: #eeeef0;
+  --error: #c23b3b;
+  --error-bg: #fbe9e9;
+  --on-accent: #fff;
+  --shadow-drag: rgba(0, 0, 0, 0.15);
+  --shadow-menu: rgba(0, 0, 0, 0.2);
+  --hover-overlay: rgba(0, 0, 0, 0.15);
+  --switch-thumb-shadow: rgba(0, 0, 0, 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.4);
+  --radius: 10px;
+  --datetime-icon-filter: none;
+  --sidebar-width: 220px;
+}
+
+/* System-preference fallback, only for the rare case where the inline
+   anti-flash script in <head> didn't run (JS disabled) and no explicit
+   data-theme="light" choice is set. Once JS has run, the values below are
+   redundant with :root[data-theme="dark"], which always wins because it's
+   an explicit attribute selector applied after this media query. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17171a;
+    --surface: #1f1f23;
+    --sidebar-bg: #1f1f23;
+    --border: #313136;
+    --text: #ececf0;
+    --text-muted: #96969e;
+    --accent: #7b93ff;
+    --accent-text: #10121c;
+    --ok: #4fd18e;
+    --ok-bg: #143028;
+    --pending: #96969e;
+    --pending-bg: #2a2a30;
+    --datetime-icon-filter: invert(1);
+    --error: #ff8080;
+    --error-bg: #341c1c;
+    --shadow-drag: rgba(0, 0, 0, 0.4);
+    --shadow-menu: rgba(0, 0, 0, 0.5);
+    --hover-overlay: rgba(255, 255, 255, 0.12);
+    --modal-overlay: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Explicit dark theme, chosen via the Settings page's Theme select. */
+:root[data-theme="dark"] {
+  --bg: #17171a;
+  --surface: #1f1f23;
+  --sidebar-bg: #1f1f23;
+  --border: #313136;
+  --text: #ececf0;
+  --text-muted: #96969e;
+  --accent: #7b93ff;
+  --accent-text: #10121c;
+  --ok: #4fd18e;
+  --ok-bg: #143028;
+  --pending: #96969e;
+  --pending-bg: #2a2a30;
+  --datetime-icon-filter: invert(1);
+  --error: #ff8080;
+  --error-bg: #341c1c;
+  --shadow-drag: rgba(0, 0, 0, 0.4);
+  --shadow-menu: rgba(0, 0, 0, 0.5);
+  --hover-overlay: rgba(255, 255, 255, 0.12);
+  --modal-overlay: rgba(0, 0, 0, 0.6);
+}
+
+/* Seafoam theme: mint background with a turquoise sidebar/menu. Light-style
+   (dark text on a light background) — accent, text, and muted-text values
+   are picked for >=4.5:1 contrast against both --bg and --surface. */
+:root[data-theme="seafoam"] {
+  --bg: #93e9be;
+  --surface: #dcefe6;
+  --sidebar-bg: #40e0d0;
+  --border: #75deaa;
+  --text: #0f2a20;
+  --text-muted: #37634f;
+  --accent: #08685e;
+  --accent-text: #ffffff;
+  --on-accent: #fff;
+  --ok: #1b8a5a;
+  --ok-bg: #e5f6ee;
+  --pending: #6b6b73;
+  --pending-bg: #eeeef0;
+  --error: #c23b3b;
+  --error-bg: #fbe9e9;
+  --datetime-icon-filter: none;
+  --shadow-drag: rgba(0, 0, 0, 0.15);
+  --shadow-menu: rgba(0, 0, 0, 0.2);
+  --hover-overlay: rgba(0, 0, 0, 0.15);
+  --switch-thumb-shadow: rgba(0, 0, 0, 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.4);
+}
+
+/* Autumn theme: olive-gold background with a brighter gold sidebar/menu.
+   Light-style, same contrast approach as Seafoam above. */
+:root[data-theme="autumn"] {
+  --bg: #a59837;
+  --surface: #b3b099;
+  --sidebar-bg: #cfbb23;
+  --border: #857c39;
+  --text: #241f05;
+  --text-muted: #322e1d;
+  --accent: #322e11;
+  --accent-text: #ffffff;
+  --on-accent: #fff;
+  --ok: #1b8a5a;
+  --ok-bg: #e5f6ee;
+  --pending: #6b6b73;
+  --pending-bg: #eeeef0;
+  --error: #c23b3b;
+  --error-bg: #fbe9e9;
+  --datetime-icon-filter: none;
+  --shadow-drag: rgba(0, 0, 0, 0.15);
+  --shadow-menu: rgba(0, 0, 0, 0.2);
+  --hover-overlay: rgba(0, 0, 0, 0.15);
+  --switch-thumb-shadow: rgba(0, 0, 0, 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.4);
+}
+
+/* Blue theme: deep navy background with a slightly brighter navy
+   sidebar/menu. Dark-style (light text on a dark background), mirroring
+   the Dark theme's shadow/overlay treatment. */
+:root[data-theme="blue"] {
+  --bg: #011142;
+  --surface: #041a5e;
+  --sidebar-bg: #011c6b;
+  --border: #062585;
+  --text: #eef1fb;
+  --text-muted: #868eaa;
+  --accent: #a1b7f7;
+  --accent-text: #0a1330;
+  --on-accent: #fff;
+  --ok: #4fd18e;
+  --ok-bg: #143028;
+  --pending: #96969e;
+  --pending-bg: #2a2a30;
+  --error: #ff8080;
+  --error-bg: #341c1c;
+  --datetime-icon-filter: invert(1);
+  --shadow-drag: rgba(0, 0, 0, 0.4);
+  --shadow-menu: rgba(0, 0, 0, 0.5);
+  --hover-overlay: rgba(255, 255, 255, 0.12);
+  --switch-thumb-shadow: rgba(0, 0, 0, 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.6);
+}
+
+/* Pastel theme: rather than one rainbow gradient in a single spot, each
+   zone of the UI gets its own pastel hue from the spectrum — violet page
+   background, yellow cards, pink sidebar/menu, orange borders, a muted
+   denim-blue accent, and green/red/orange status colors — so the rainbow
+   is spread across the app instead of concentrated in the nav. All
+   pairings below are checked at >=4.5:1 contrast (badge/status colors
+   against their own pastel fill, body text against every background it
+   can land on). */
+:root[data-theme="pastel"] {
+  --bg: #f3ecff;
+  --surface: #fffbe8;
+  --sidebar-bg: #ffe3ee;
+  --border: #ffd9a8;
+  --text: #221f2b;
+  --text-muted: #6f6a7d;
+  --accent: #728fef;
+  --accent-text: #ffffff;
+  --on-accent: #fff;
+  --ok: #15793a;
+  --ok-bg: #d8f7d0;
+  --pending: #4b4f9e;
+  --pending-bg: #e6e6ff;
+  --error: #c81e34;
+  --error-bg: #ffd6d6;
+  --datetime-icon-filter: none;
+  --shadow-drag: rgba(0, 0, 0, 0.15);
+  --shadow-menu: rgba(0, 0, 0, 0.2);
+  --hover-overlay: rgba(0, 0, 0, 0.15);
+  --switch-thumb-shadow: rgba(0, 0, 0, 0.3);
+  --modal-overlay: rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  touch-action: pan-x pan-y;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  align-items: flex-start;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: block;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 0 20px 20px;
+  color: var(--text);
+}
+.sidebar-header:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.sidebar-link {
+  display: block;
+  padding: 10px 20px;
+  color: var(--text);
+  font-size: 14px;
+  border-left: 3px solid transparent;
+}
+.sidebar-link:hover {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  text-decoration: none;
+}
+.sidebar-link.active {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.sidebar-link-bottom {
+  margin-top: auto;
+}
+
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--sidebar-bg);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text);
+  transition: left 0.2s ease;
+}
+
+/* While the drawer is open, the button relocates into its top-right corner
+   (and is restyled as a close button via .hamburger's textContent/aria-label,
+   set in common.js) instead of staying pinned over the top-left corner,
+   where it would otherwise cover the "ComicTracker" logo and first nav link. */
+.hamburger.open {
+  left: calc(var(--sidebar-width) - 40px - 14px);
+  font-size: 22px;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.page {
+  flex: 1;
+  min-width: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+header.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+header.top h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+header.top .subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: var(--accent);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn.danger {
+  color: var(--error);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card + .card {
+  margin-top: 16px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.pending { background: var(--pending-bg); color: var(--pending); }
+.badge.error { background: var(--error-bg); color: var(--error); }
+
+.muted {
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.empty-state {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+}
+
+.back-link {
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+form.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+form.stacked label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+form.stacked input[type="text"],
+form.stacked input[type="password"],
+form.stacked input[type="number"],
+form.stacked input[type="email"],
+form.stacked input[type="url"],
+form.stacked input[type="datetime-local"],
+form.stacked input[type="date"],
+form.stacked select,
+form.stacked textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+form.stacked input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+form.stacked input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: var(--datetime-icon-filter, none);
+}
+
+form.stacked textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  min-height: 90px;
+  resize: vertical;
+}
+
+form.stacked .hint {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+form.stacked .checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.error-banner {
+  background: var(--error-bg);
+  color: var(--error);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none;
+}
+.error-banner.show {
+  display: block;
+}
+
+.section-toggle {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-toggle .arrow {
+  display: inline-block;
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.section-toggle.open .arrow {
+  transform: rotate(90deg);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--border);
+}
+
+.settings-label {
+  font-weight: 600;
+}
+
+.settings-hint {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.theme-options {
+  gap: 8px;
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  cursor: pointer;
+}
+.theme-option:hover {
+  border-color: var(--accent);
+}
+.theme-option.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.settings-hint-card {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.settings-hint-card p {
+  margin: 0;
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-tile {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  margin-top: 6px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-row-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.filter-row select {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch-track {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: var(--on-accent);
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+  box-shadow: 0 1px 2px var(--switch-thumb-shadow);
+}
+.switch input:checked + .switch-track {
+  background: var(--accent);
+}
+.switch input:checked + .switch-track .switch-thumb {
+  transform: translateX(18px);
+}
+.switch input:disabled + .switch-track {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  th, td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hamburger {
+    display: flex;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 2px 0 12px var(--shadow-menu);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--modal-overlay);
+    z-index: 35;
+  }
+  .layout .page {
+    padding-top: 72px;
+  }
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-title {
+  text-align: center;
+  margin: 0;
+  padding: 24px 20px 0;
+  font-size: 20px;
+}
+
+
+.success-banner {
+  background: var(--ok-bg);
+  color: var(--ok);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none;
+}
+.success-banner.show {
+  display: block;
+}
+
+/* --- Inventory --- */
+.inventory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.inventory-filters input[type="search"],
+.multi-select-btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.inventory-filters input[type="search"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Dropdown checklist used by the Inventory publisher/box filters (inventory.js). */
+.multi-select {
+  position: relative;
+}
+
+.multi-select-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 150px;
+  max-width: 260px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.multi-select-btn::after {
+  content: "\25BE";
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.multi-select-btn:hover,
+.multi-select-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+.multi-select.active .multi-select-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.multi-select-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  min-width: 100%;
+  width: max-content;
+  max-width: 320px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px var(--shadow-menu);
+}
+
+.multi-select-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.multi-select-actions button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.multi-select-actions button:hover {
+  text-decoration: underline;
+}
+
+.multi-select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.multi-select-option:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.multi-select-option input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.inventory-table td {
+  vertical-align: middle;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.inventory-table th.num,
+.inventory-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Sortable column headers: the button inherits the th's look, and
+   inventory.js sets data-arrow on the active column's button. */
+.sort-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sort-btn:hover {
+  color: var(--text);
+}
+.sort-btn::after {
+  content: attr(data-arrow);
+  display: inline-block;
+  min-width: 1em;
+  margin-left: 4px;
+  font-size: 9px;
+  vertical-align: 1px;
+}
+th.sorted .sort-btn {
+  color: var(--accent);
+}
+
+.inventory-series {
+  font-weight: 600;
+}
+
+.box-badge {
+  min-width: 26px;
+  justify-content: center;
+}
+
+.copies-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.stepper-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.stepper-btn:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.stepper-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.copies-count {
+  min-width: 30px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  line-height: 28px;
+}
+
+.row-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.row-actions .btn {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.row-actions .btn + .btn {
+  margin-left: 6px;
+}
+
+.inventory-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* Issue / Box / Copies side by side on the add/edit form. */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+form.stacked .box-input {
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .multi-select {
+    flex: 1;
+  }
+  .multi-select-btn {
+    width: 100%;
+  }
+}

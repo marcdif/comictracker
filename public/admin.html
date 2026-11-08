@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <a class="back-link" href="/settings">&larr; Settings</a>
+      <header class="top">
+        <div>
+          <h1>Admin</h1>
+          <div class="subtitle">Manage user accounts.</div>
+        </div>
+        <button type="button" class="btn primary" id="newUserBtn">+ New user</button>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+
+      <div class="card" id="newPasswordCard" style="display:none">
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Account created</div>
+            <div class="settings-hint">
+              Share this password with <strong id="newPasswordUsername"></strong> — it won't be shown again.
+              <div class="mono" id="newPasswordValue" style="margin-top:6px; font-size:15px;"></div>
+            </div>
+          </div>
+          <button type="button" class="btn" id="dismissNewPasswordBtn">Dismiss</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table id="table" style="display:none">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Last signed in</th>
+                <th>Admin</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty" style="display:none">No users yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

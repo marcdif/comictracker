@@ -1,12 +1,37 @@
-FROM python:3.12-slim
+# syntax=docker/dockerfile:1
 
-WORKDIR /usr/src/app
+# ---- build: compile TypeScript, produce dist/ ----
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm test
+RUN npm run build
 
-COPY *.py .
-COPY requirements.txt .
+# ---- production-deps: install only runtime dependencies ----
+FROM node:20-alpine AS production-deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-RUN pip install --no-cache-dir -r requirements.txt
+# ---- runtime: minimal final image ----
+FROM node:20-alpine AS runtime
+WORKDIR /app
+ENV NODE_ENV=production
 
-EXPOSE 8080
+COPY --from=production-deps /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+COPY package.json ./
+COPY public ./public
 
-CMD ["python", "main.py", "web_interface"]
+RUN addgroup -S comictracker && adduser -S comictracker -G comictracker
+USER comictracker
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- "http://localhost:${PORT:-3000}/login" > /dev/null || exit 1
+
+CMD ["node", "dist/index.js"]

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Settings</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <header class="top">
+        <div>
+          <h1>Settings</h1>
+          <div class="subtitle">Appearance and account.</div>
+        </div>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+
+      <div class="card">
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Theme</div>
+            <div class="settings-hint">Choose the color scheme for this device.</div>
+          </div>
+        </div>
+        <div class="settings-actions theme-options" id="themeOptions" role="group" aria-label="Theme">
+          <button type="button" class="theme-option" data-theme="dark">Dark</button>
+          <button type="button" class="theme-option" data-theme="light">Light</button>
+          <button type="button" class="theme-option" data-theme="seafoam">Seafoam</button>
+          <button type="button" class="theme-option" data-theme="autumn">Autumn</button>
+          <button type="button" class="theme-option" data-theme="blue">Blue</button>
+          <button type="button" class="theme-option" data-theme="pastel">Pastel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">Account</div>
+            <div class="settings-hint" id="accountHint">Loading&hellip;</div>
+          </div>
+          <button type="button" class="btn danger" id="logoutBtn">Log out</button>
+        </div>
+        <div class="settings-row" id="adminRow" style="display:none">
+          <div>
+            <div class="settings-label">Admin</div>
+            <div class="settings-hint">Manage user accounts.</div>
+          </div>
+          <a class="btn" href="/admin">Open Admin</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/settings.js"></script>
+</body>
+</html>

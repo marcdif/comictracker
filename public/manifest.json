@@ -1,0 +1,11 @@
+{
+  "name": "ComicTracker",
+  "short_name": "Comics",
+  "description": "Catalogs a comic book collection.",
+  "start_url": "/inventory",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#17171a",
+  "theme_color": "#3558e0",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

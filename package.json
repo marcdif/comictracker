@@ -1,0 +1,32 @@
+{
+  "name": "comictracker",
+  "version": "2.0.0",
+  "description": "Catalogs a comic book collection, backed by a MySQL/MariaDB database.",
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p . && cp src/db/schema.sql dist/db/schema.sql && find dist -name '*.test.js' -delete",
+    "migrate": "tsx src/db/migrate.ts",
+    "create-user": "tsx src/createUser.ts",
+    "test": "tsx --test $(find src -name '*.test.ts')"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

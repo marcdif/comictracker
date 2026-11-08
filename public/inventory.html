@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Inventory</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <header class="top">
+        <div>
+          <h1>Inventory</h1>
+          <div class="subtitle">Every issue in the collection, by publisher and series.</div>
+        </div>
+        <a class="btn primary" href="/inventory/new">+ Add comics</a>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="stat-label">Total copies</div>
+          <div class="stat-value" id="statCopies">&ndash;</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Unique issues</div>
+          <div class="stat-value" id="statIssues">&ndash;</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Series</div>
+          <div class="stat-value" id="statSeries">&ndash;</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Publishers</div>
+          <div class="stat-value" id="statPublishers">&ndash;</div>
+        </div>
+      </div>
+
+      <div class="inventory-filters">
+        <input type="search" id="search" placeholder="Search series or publisher&hellip;" autocomplete="off" aria-label="Search" />
+        <div class="multi-select" id="publisherFilter" data-all-label="All publishers" data-noun="publishers">
+          <button type="button" class="multi-select-btn" aria-haspopup="true" aria-expanded="false">All publishers</button>
+          <div class="multi-select-panel" hidden></div>
+        </div>
+        <div class="multi-select" id="boxFilter" data-all-label="All boxes" data-noun="boxes" data-label-prefix="Box ">
+          <button type="button" class="multi-select-btn" aria-haspopup="true" aria-expanded="false">All boxes</button>
+          <div class="multi-select-panel" hidden></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="inventory-table" id="table" style="display:none">
+            <thead id="sortHeader">
+              <tr>
+                <th data-sort="publisher"><button type="button" class="sort-btn">Publisher</button></th>
+                <th data-sort="series"><button type="button" class="sort-btn">Series</button></th>
+                <th data-sort="issue" class="num"><button type="button" class="sort-btn">Issue</button></th>
+                <th data-sort="box"><button type="button" class="sort-btn">Box</button></th>
+                <th data-sort="copies"><button type="button" class="sort-btn">Copies</button></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty" style="display:none"></div>
+        <div class="inventory-footer muted" id="footer" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/inventory.js"></script>
+</body>
+</html>

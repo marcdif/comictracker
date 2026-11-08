@@ -1,45 +1,54 @@
 ComicTracker
 ===
 
-A simple Python program that uses a MySQL/MariaDB database as a backend to catalog a comic book collection.
+A web app for cataloging a comic book collection, backed by a MySQL/MariaDB database. Node + Express + TypeScript
+on the server, plain HTML/CSS/JS in the browser. It uses the same architecture and look as TrackPad.
 
-The program has several operating modes, all of which complete one transaction before exiting, except the web interface.
-```
-Usage: python main.py <function> [arguments]
-Functions: add_issue, remove_issue, clear_issue, view_all_series, view_all_issues, web_interface, get_publishers, get_series_titles
-```
-- `add_issue <publisher> <series_title> <issue_number> <box>` - Add a new issue.
-- `remove_issue <publisher> <series_title> <issue_number>` - Remove one copy of an existing issue.
-- `clear_issue <publisher> <series_title> <issue_number>` - Remove all copies of an existing issue.
-- `view_all_series` - Print all series, their publishers, and how many issues are present for each series.
-- `view_all_issues` - Print a detailed breakdown of all issues, which series/publisher they belong to, how many copies there are of it, and what box it's in.
-- `web_interface` - Start a web server that displays the `view_all_issues` output in an HTML table (shown below) along with actions that add/remove/clear issues using the other functions of the program.
-- `get_publishers` - Get a list of all publishers in the database, returned in Python list/JavaScript array format.
-- `get_series_titles` - Get a list of all series titles in the database, returned in Python list/JavaScript array format.
-
-Web Interface:
+Features
 ---
-![image](https://github.com/user-attachments/assets/03272145-37be-478b-87e6-bd47333a1ce3)
+- **Login.** Sessions are stored in the database. There's no self-service signup: accounts are created from the
+  command line or by an admin.
+- **Inventory tab.** Lists every issue (publisher, series, issue #, box, copies) with collection totals, search, and
+  publisher/box filters. You can:
+  - **Add** copies of an issue. Series and publisher autocomplete, and "Add & add another" keeps the
+    series/publisher/box filled in for fast bulk entry.
+  - **Remove** copies one at a time with the − button, or **delete** an issue entirely.
+  - **Edit** an issue: change its box or number of copies, move it to another series or issue number, or fix a
+    series' publisher.
+- **Settings.** Color theme, account and logout, plus an Admin page for managing users.
 
-Installation:
+The inventory rules from the original Python version still apply:
+- Every copy of an issue lives in a single box.
+- A series title belongs to exactly one publisher.
+- A series is deleted automatically once its last issue is removed.
+
+Setup
 ---
-1. Install/configure MySQL (or MongoDB) database. The database schema is provided in the `database_schema.sql` file
-2. Prepare a `db_secret.json` file or provide the database credentials in environment variables (explained below).
-3. Start the application! It should be that simple.
+1. `npm install`
+2. Copy `.env.example` to `.env`, then set the database connection (`DATABASE_URL`, or the same
+   `DB_HOST`/`DB_USER`/`DB_PASSWORD` variables the Python version used) and a `SESSION_SECRET`.
+3. `npm run create-user -- <username> <password>`. The first account created becomes an admin.
+4. `npm run dev` for development (auto-reload), or `npm run build && npm start`. The app listens on `PORT`
+   (default 3000).
 
-Database Credentials:
+Each startup runs the idempotent `src/db/schema.sql`. It leaves the existing `series`/`books` tables alone (it creates
+them only on a fresh database) and adds `users` and `sessions`.
+
+Commands
 ---
-
-db_secret.json:
+```bash
+npm run dev          # dev server with auto-reload
+npm run build        # compile TypeScript to dist/
+npm start            # run the built output
+npm run migrate      # apply src/db/schema.sql
+npm run create-user -- <username> <password>
+npm test             # unit tests (no database needed — pool is mocked)
 ```
-{
-    "host": "your-database-ip-here",
-    "user": "your-username-here",
-    "password": "your-password-here"
-}
-```
 
-Environment Variables:
-- `DB_HOST` - your database IP address
-- `DB_USER` - your database username
-- `DB_PASSWORD` - your database password
+Docker
+---
+```bash
+docker build -t comictracker .
+docker run --env-file .env -p 3000:3000 comictracker
+```
+The database is not bundled. Point the container at your existing MySQL/MariaDB server.
