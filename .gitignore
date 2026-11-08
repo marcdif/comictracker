@@ -6,4 +6,3 @@ dist/
 
 # Legacy Python ComicTracker credentials file — never commit it
 db_secret.json
-build.sh
