@@ -15,12 +15,23 @@ Features
   - **Remove** copies one at a time with the − button, or **delete** an issue entirely.
   - **Edit** an issue: change its box or number of copies, move it to another series or issue number, or fix a
     series' publisher.
+- **Sell tab.** For selling the collection off. Sort each issue into a tier (Key, Run, or Bulk), record a low/high
+  value estimate per copy and a note, and see the copies and estimated value of each tier. Select issues (filter by
+  tier, publisher, box, or "only unlisted") to set their tier in bulk or add them to a listing.
+- **Listings tab.** Each listing is one thing for sale: a single issue, a lot/run, or a bulk box, with its channel
+  (eBay, Whatnot, …), asking price, and status (draft, listed, withdrawn). Totals show what's listed, sold, paid in
+  fees and shipping, and netted. The **Pick list** tab shows every copy in a draft or listed listing grouped by box, and
+  prints as a checklist. **Mark sold** records the price, fees, shipping, and date, and removes the sold copies from
+  the inventory; the listing keeps a record of what was in it.
 - **Settings.** Color theme, account and logout, plus an Admin page for managing users.
 
 The inventory rules from the original Python version still apply:
 - Every copy of an issue lives in a single box.
 - A series title belongs to exactly one publisher.
 - A series is deleted automatically once its last issue is removed.
+
+Selling adds its own rules: a copy can be in only one draft or listed listing at a time, removing copies from the
+Inventory takes unlisted copies first, and a sold listing can't be deleted (it's the record of the sale).
 
 Setup
 ---
@@ -32,7 +43,12 @@ Setup
    (default 3000).
 
 Each startup runs the idempotent `src/db/schema.sql`. It leaves the existing `series`/`books` tables alone (it creates
-them only on a fresh database) and adds `users` and `sessions`.
+them only on a fresh database) and adds `users`, `sessions`, and the selling tables (`issue_sale_info`, `listings`,
+`listing_items`).
+
+`npm run seed-sale-info` pre-fills the Sell tab from the collection review: the key issues with value estimates, the
+series to sell as run lots, and notes on catalog entries worth double-checking. It only fills in issues that don't
+have a tier yet, so it's safe to re-run. Add `-- --dry-run` to see what it would do.
 
 Commands
 ---
@@ -42,6 +58,7 @@ npm run build        # compile TypeScript to dist/
 npm start            # run the built output
 npm run migrate      # apply src/db/schema.sql
 npm run create-user -- <username> <password>
+npm run seed-sale-info   # one-time pre-fill of the Sell tab (-- --dry-run to preview)
 npm test             # unit tests (no database needed — pool is mocked)
 ```
 

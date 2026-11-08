@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { pool } from "./pool";
+import { mockConnection } from "./fakeConnection.test";
 import {
   listInventory,
   getEntry,
@@ -12,32 +13,6 @@ import {
   InventoryError,
   EntryInput,
 } from "./inventory.repo";
-
-type Handler = (sql: string, params: any[]) => unknown;
-
-/**
- * Mocks pool.getConnection() with a fake transaction connection. Each query
- * is answered by the first [pattern, handler] whose regex matches its SQL;
- * an unmatched query fails the test. Returns the recorded calls/lifecycle.
- */
-function mockConnection(t: any, routes: Array<[RegExp, Handler]>) {
-  const calls: Array<{ sql: string; params: any[] }> = [];
-  const lifecycle: string[] = [];
-  const conn = {
-    async query(sql: string, params: any[] = []) {
-      calls.push({ sql, params });
-      const route = routes.find(([pattern]) => pattern.test(sql));
-      if (!route) throw new Error(`unexpected query: ${sql}`);
-      return route[1](sql, params);
-    },
-    beginTransaction: async () => void lifecycle.push("begin"),
-    commit: async () => void lifecycle.push("commit"),
-    rollback: async () => void lifecycle.push("rollback"),
-    release: () => void lifecycle.push("release"),
-  };
-  t.mock.method(pool, "getConnection", async () => conn);
-  return { calls, lifecycle, sqlOf: (re: RegExp) => calls.filter((c) => re.test(c.sql)) };
-}
 
 const ENTRY_ROW = { series_id: 7, publisher: "Marvel", series: "X-Men", issue: 1, box: "A", copies: 2 };
 
@@ -132,7 +107,8 @@ test("addCopies refuses to put an issue in a second box", async (t) => {
 
 test("removeCopy deletes a single row and cleans up the series if it's now empty", async (t) => {
   const mock = mockConnection(t, [
-    [/DELETE FROM books WHERE series_fk = \? AND issue = \? LIMIT 1/, () => [{ affectedRows: 1 }]],
+    [/DELETE FROM books WHERE series_fk = \? AND issue = \?[\s\S]*LIMIT 1/, () => [{ affectedRows: 1 }]],
+    [/DELETE FROM issue_sale_info/, () => [{ affectedRows: 1 }]],
     [/DELETE FROM series WHERE id = \? AND NOT EXISTS/, () => [{ affectedRows: 1 }]],
     [/FROM books b/, () => [[]]],
   ]);
@@ -140,7 +116,21 @@ test("removeCopy deletes a single row and cleans up the series if it's now empty
   const result = await removeCopy(7, 1);
 
   assert.deepEqual(result, { found: true, entry: null });
+  assert.deepEqual(mock.sqlOf(/DELETE FROM issue_sale_info/)[0].params, [7, 1, 7, 1]);
   assert.deepEqual(mock.sqlOf(/DELETE FROM series/)[0].params, [7, 7]);
+});
+
+test("removeCopy takes a copy that isn't in an active listing first", async (t) => {
+  const mock = mockConnection(t, [
+    [/DELETE FROM books/, () => [{ affectedRows: 1 }]],
+    [/DELETE FROM issue_sale_info/, () => [{ affectedRows: 0 }]],
+    [/DELETE FROM series/, () => [{ affectedRows: 0 }]],
+    [/FROM books b/, () => [[ENTRY_ROW]]],
+  ]);
+
+  await removeCopy(7, 1);
+
+  assert.match(mock.sqlOf(/DELETE FROM books/)[0].sql, /ORDER BY id IN \([\s\S]*status IN \('draft', 'listed'\)[\s\S]*\) ASC LIMIT 1/);
 });
 
 test("removeCopy reports not-found without touching the series", async (t) => {
@@ -153,6 +143,7 @@ test("removeCopy reports not-found without touching the series", async (t) => {
 test("deleteEntry removes every copy of the issue", async (t) => {
   const mock = mockConnection(t, [
     [/DELETE FROM books WHERE series_fk = \? AND issue = \?$/, () => [{ affectedRows: 4 }]],
+    [/DELETE FROM issue_sale_info/, () => [{ affectedRows: 1 }]],
     [/DELETE FROM series/, () => [{ affectedRows: 0 }]],
   ]);
 
@@ -187,13 +178,15 @@ test("updateEntry trims surplus copies with a LIMITed delete", async (t) => {
     [/SELECT MIN\(box\)/, () => [[{ box: "A", copies: 4 }]]],
     [/FROM series WHERE title = \?/, () => [[{ id: 7, title: "X-Men", publisher: "Marvel" }]]],
     [/UPDATE books SET/, () => [{ affectedRows: 4 }]],
-    [/DELETE FROM books WHERE series_fk = \? AND issue = \? LIMIT \?/, () => [{ affectedRows: 3 }]],
+    [/DELETE FROM books WHERE series_fk = \? AND issue = \?[\s\S]*LIMIT \?/, () => [{ affectedRows: 3 }]],
     [/FROM books b/, () => [[{ ...ENTRY_ROW, copies: 1 }]]],
   ]);
 
   await updateEntry(7, 1, input({ copies: 1 }));
 
   assert.deepEqual(mock.sqlOf(/DELETE FROM books/)[0].params, [7, 1, 3]);
+  assert.match(mock.sqlOf(/DELETE FROM books/)[0].sql, /ORDER BY id IN/);
+  assert.equal(mock.sqlOf(/issue_sale_info/).length, 0); // not a move
 });
 
 test("updateEntry corrects the publisher (and title casing) of the entry's own series", async (t) => {
@@ -216,6 +209,7 @@ test("updateEntry moves an issue to a new series and cleans up the old one", asy
     [/FROM series WHERE title = \?/, () => [[]]],
     [/INSERT INTO series/, () => [{ insertId: 9 }]],
     [/UPDATE books SET/, () => [{ affectedRows: 1 }]],
+    [/issue_sale_info/, () => [{ affectedRows: 1 }]],
     [/DELETE FROM series/, () => [{ affectedRows: 1 }]],
     [/FROM books b/, () => [[{ ...ENTRY_ROW, series_id: 9, series: "Uncanny X-Men" }]]],
   ]);
@@ -223,6 +217,8 @@ test("updateEntry moves an issue to a new series and cleans up the old one", asy
   const entry = await updateEntry(7, 1, input({ series: "Uncanny X-Men" }));
 
   assert.deepEqual(mock.sqlOf(/UPDATE books SET/)[0].params, [9, 1, "A", 7, 1]);
+  assert.deepEqual(mock.sqlOf(/DELETE FROM issue_sale_info/)[0].params, [9, 1]);
+  assert.deepEqual(mock.sqlOf(/UPDATE issue_sale_info/)[0].params, [9, 1, 7, 1]);
   assert.deepEqual(mock.sqlOf(/DELETE FROM series/)[0].params, [7, 7]);
   assert.equal(entry?.series_id, 9);
 });

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Listing</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <a class="back-link" href="/listings">&larr; Listings</a>
+      <header class="top">
+        <div>
+          <h1 id="pageTitle">New listing</h1>
+          <div class="subtitle" id="pageSubtitle">Create an empty listing, then add comics to it from the <a href="/sell">Sell</a> page.</div>
+        </div>
+        <span class="badge pending" id="statusBadge" style="display:none"></span>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+      <div class="success-banner" id="success"></div>
+
+      <div class="card">
+        <form class="stacked" id="form" autocomplete="off">
+          <label>
+            Title
+            <input type="text" id="title" required maxlength="128" placeholder="e.g. Daredevil #184&ndash;293 run (70 issues)" />
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Kind
+              <select id="kind">
+                <option value="single">Single issue</option>
+                <option value="lot">Lot / run</option>
+                <option value="bulk">Bulk</option>
+              </select>
+            </label>
+            <label>
+              Channel
+              <input type="text" id="channel" maxlength="32" list="channelList" placeholder="e.g. eBay" />
+              <datalist id="channelList">
+                <option value="eBay"></option>
+                <option value="Whatnot"></option>
+                <option value="Facebook"></option>
+                <option value="Local shop"></option>
+                <option value="Dealer"></option>
+                <option value="Convention"></option>
+              </datalist>
+            </label>
+            <label id="statusField">
+              Status
+              <select id="status">
+                <option value="draft">Draft</option>
+                <option value="listed">Listed</option>
+                <option value="withdrawn">Withdrawn</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Asking price
+              <input type="text" id="askingPrice" inputmode="decimal" placeholder="$" />
+            </label>
+            <label>
+              Listed on
+              <input type="date" id="listedAt" />
+              <span class="hint">Filled in automatically when you set it to Listed.</span>
+            </label>
+          </div>
+
+          <fieldset class="sale-fields" id="saleFields" hidden>
+            <legend>Sale</legend>
+            <div class="form-grid form-grid-4">
+              <label>
+                Sold for
+                <input type="text" id="editSoldPrice" inputmode="decimal" placeholder="$" />
+              </label>
+              <label>
+                Fees
+                <input type="text" id="editFees" inputmode="decimal" placeholder="$" />
+              </label>
+              <label>
+                Shipping
+                <input type="text" id="editShipping" inputmode="decimal" placeholder="$" />
+              </label>
+              <label>
+                Sold on
+                <input type="date" id="editSoldAt" />
+              </label>
+            </div>
+          </fieldset>
+
+          <label>
+            Notes
+            <textarea id="notes" maxlength="5000" placeholder="Listing URL, buyer, condition notes&hellip;"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="saveBtn">Create listing</button>
+            <a class="btn" href="/listings">Cancel</a>
+            <button class="btn danger" type="button" id="deleteBtn" style="display:none">Delete listing</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="itemsSection" style="display:none">
+        <h2 class="section-title">Comics in this listing</h2>
+        <div class="card">
+          <div class="table-scroll">
+            <table class="inventory-table" id="itemsTable">
+              <thead>
+                <tr>
+                  <th>Box</th>
+                  <th>Publisher</th>
+                  <th>Series</th>
+                  <th class="num">Issue</th>
+                  <th class="num">Est. $ per copy</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="itemRows"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="itemsEmpty" style="display:none">
+            No comics yet. Select issues on the <a href="/sell">Sell</a> page and use <strong>Add to listing</strong>.
+          </div>
+          <div class="inventory-footer muted" id="itemsFooter"></div>
+        </div>
+
+        <div id="sellSection" style="display:none">
+          <h2 class="section-title">Mark sold</h2>
+          <div class="card">
+            <form class="stacked" id="sellForm" autocomplete="off">
+              <div class="form-grid form-grid-4">
+                <label>
+                  Sold for
+                  <input type="text" id="soldPrice" inputmode="decimal" placeholder="$" required />
+                </label>
+                <label>
+                  Fees
+                  <input type="text" id="fees" inputmode="decimal" placeholder="$" />
+                </label>
+                <label>
+                  Shipping
+                  <input type="text" id="shippingCost" inputmode="decimal" placeholder="$" />
+                </label>
+                <label>
+                  Sold on
+                  <input type="date" id="soldAt" />
+                </label>
+              </div>
+              <div class="hint" id="sellHint"></div>
+              <div class="form-actions">
+                <button class="btn primary" type="submit" id="sellBtn">Mark sold</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/listing.js"></script>
+</body>
+</html>

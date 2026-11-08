@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { inventoryRouter } from "./routes/inventory";
+import { sellingRouter } from "./routes/selling";
 import { adminRouter } from "./routes/admin";
 import { renderSidebar } from "./nav";
 import {
@@ -59,6 +60,7 @@ export function createServer() {
   app.use("/api", protectedAuthRouter);
   app.use("/api/admin", requireAdminApiAuth, adminRouter);
   app.use("/api", inventoryRouter);
+  app.use("/api", sellingRouter);
 
   app.get("/login", (_req, res) => sendHtml(res, "login.html", "login"));
 
@@ -68,6 +70,12 @@ export function createServer() {
   app.get("/inventory/:seriesId/:issue/edit", requirePageAuth, (_req, res) =>
     sendHtml(res, "inventory-form.html", "inventory")
   );
+  app.get("/sell", requirePageAuth, (_req, res) => sendHtml(res, "sell.html", "sell"));
+  app.get("/listings", requirePageAuth, (_req, res) => sendHtml(res, "listings.html", "listings"));
+  // /listings/new and /listings/pick-list before /listings/:id, which would otherwise match them.
+  app.get("/listings/new", requirePageAuth, (_req, res) => sendHtml(res, "listing.html", "listings"));
+  app.get("/listings/pick-list", requirePageAuth, (_req, res) => sendHtml(res, "pick-list.html", "pick-list"));
+  app.get("/listings/:id", requirePageAuth, (_req, res) => sendHtml(res, "listing.html", "listings"));
   app.get("/settings", requirePageAuth, (_req, res) => sendHtml(res, "settings.html", "settings"));
   app.get("/admin", requirePageAuth, requireAdminPageAuth, (_req, res) => sendHtml(res, "admin.html", "settings"));
 

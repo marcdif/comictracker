@@ -10,6 +10,9 @@ export interface NavItem {
 // picks it up, instead of hand-editing the nav markup in every HTML file.
 export const NAV_ITEMS: NavItem[] = [
   { key: "inventory", href: "/inventory", label: "Inventory" },
+  { key: "sell", href: "/sell", label: "Sell" },
+  { key: "listings", href: "/listings", label: "Listings" },
+  { key: "pick-list", href: "/listings/pick-list", label: "Pick list" },
   { key: "settings", href: "/settings", label: "Settings", bottom: true },
 ];
 

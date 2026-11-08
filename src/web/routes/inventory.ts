@@ -19,7 +19,7 @@ const MAX_COPIES = 100;
 const INT_MIN = -2147483648; // books.issue is a signed int(11) — #0 and #-1 issues exist
 const INT_MAX = 2147483647;
 
-function parseInteger(value: unknown): number | null {
+export function parseInteger(value: unknown): number | null {
   if (typeof value === "string" && value.trim() !== "") value = Number(value.trim());
   return typeof value === "number" && Number.isInteger(value) ? value : null;
 }
@@ -59,7 +59,7 @@ function parseEntryKey(req: Request): { seriesId: number; issue: number } | null
  * unhandled rejection that leaves the request hanging (Express 4 doesn't
  * catch async errors on its own).
  */
-function handle(fn: (req: Request, res: Response) => Promise<void>) {
+export function handle(fn: (req: Request, res: Response) => Promise<void>) {
   return (req: Request, res: Response, next: NextFunction) => {
     fn(req, res).catch((err) => {
       if (err instanceof InventoryError) {

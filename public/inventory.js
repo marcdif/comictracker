@@ -14,10 +14,6 @@ function entryKey(e) {
   return `${e.series_id}/${e.issue}`;
 }
 
-function formatCount(n) {
-  return n.toLocaleString();
-}
-
 function renderStats() {
   const copies = entries.reduce((sum, e) => sum + e.copies, 0);
   document.getElementById("statCopies").textContent = formatCount(copies);
@@ -28,109 +24,12 @@ function renderStats() {
   );
 }
 
-/**
- * A dropdown checklist (button + panel of checkboxes) over a `.multi-select`
- * element. Nothing checked means "no filter" (everything shows), which the
- * button labels as the element's data-all-label.
- */
-function createMultiSelect(rootEl, onChange) {
-  const button = rootEl.querySelector(".multi-select-btn");
-  const panel = rootEl.querySelector(".multi-select-panel");
-  const { allLabel, noun, labelPrefix = "" } = rootEl.dataset;
-  let values = [];
-  let selected = new Set();
-
-  function updateButton() {
-    const picked = values.filter((v) => selected.has(v));
-    button.textContent =
-      picked.length === 0
-        ? allLabel
-        : picked.length <= 2
-          ? picked.map((v) => labelPrefix + v).join(", ")
-          : `${picked.length} ${noun}`;
-    rootEl.classList.toggle("active", picked.length > 0);
-  }
-
-  function renderPanel() {
-    panel.innerHTML =
-      `<div class="multi-select-actions">
-        <button type="button" class="multi-select-all">Select all</button>
-        <button type="button" class="multi-select-clear">Clear</button>
-      </div>` +
-      values
-        .map(
-          (v) => `
-        <label class="multi-select-option">
-          <input type="checkbox" value="${escapeAttr(v)}" ${selected.has(v) ? "checked" : ""} />
-          <span>${escapeHtml(labelPrefix + v)}</span>
-        </label>`
-        )
-        .join("");
-  }
-
-  function setOpen(open) {
-    panel.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-  }
-
-  function changed() {
-    updateButton();
-    onChange();
-  }
-
-  button.addEventListener("click", () => setOpen(panel.hidden));
-  panel.addEventListener("change", (e) => {
-    const box = e.target.closest("input[type=checkbox]");
-    if (!box) return;
-    if (box.checked) selected.add(box.value);
-    else selected.delete(box.value);
-    changed();
-  });
-  panel.addEventListener("click", (e) => {
-    const all = e.target.closest(".multi-select-all");
-    const clear = e.target.closest(".multi-select-clear");
-    if (!all && !clear) return;
-    selected = new Set(all ? values : []);
-    renderPanel();
-    changed();
-  });
-  document.addEventListener("click", (e) => {
-    if (!rootEl.contains(e.target)) setOpen(false);
-  });
-  rootEl.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !panel.hidden) {
-      setOpen(false);
-      button.focus();
-    }
-  });
-
-  return {
-    /** Replaces the option list, dropping any selection that no longer exists. */
-    setOptions(newValues) {
-      values = newValues;
-      selected = new Set([...selected].filter((v) => values.includes(v)));
-      renderPanel();
-      updateButton();
-    },
-    setSelected(list) {
-      selected = new Set(list.filter((v) => values.includes(v)));
-      renderPanel();
-      updateButton();
-    },
-    /** The checked values, or null when nothing is checked (= no filter). */
-    selected() {
-      return selected.size ? selected : null;
-    },
-  };
-}
-
 const publisherFilter = createMultiSelect(document.getElementById("publisherFilter"), onFiltersChanged);
 const boxFilter = createMultiSelect(document.getElementById("boxFilter"), onFiltersChanged);
 
 function renderFilterOptions() {
-  const byName = (a, b) => a.localeCompare(b, undefined, { sensitivity: "base", numeric: true });
-  publisherFilter.setOptions([...new Set(entries.map((e) => e.publisher))].sort(byName));
-  boxFilter.setOptions([...new Set(entries.map((e) => e.box))].sort(byName));
+  publisherFilter.setOptions([...new Set(entries.map((e) => e.publisher))].sort(compareText));
+  boxFilter.setOptions([...new Set(entries.map((e) => e.box))].sort(compareText));
 }
 
 function filteredEntries() {
@@ -152,7 +51,6 @@ function filteredEntries() {
 // Clicking a column header sorts by it; clicking the same header again
 // reverses the direction. Ties always fall back to publisher, series, then
 // issue (ascending), so rows within e.g. one box stay in reading order.
-const compareText = (a, b) => a.localeCompare(b, undefined, { sensitivity: "base", numeric: true });
 const SORT_COLUMNS = {
   publisher: { compare: (a, b) => compareText(a.publisher, b.publisher), firstDir: "asc" },
   series: { compare: (a, b) => compareText(a.series, b.series), firstDir: "asc" },

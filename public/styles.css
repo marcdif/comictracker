@@ -998,3 +998,252 @@ form.stacked .box-input {
     width: 100%;
   }
 }
+
+/* --- Selling (Sell, Listings, Listing, Pick list) --- */
+/* The Sell table has editable columns; give it more room than the default page width. */
+.page.page-wide {
+  max-width: 1280px;
+}
+
+.stat-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.filter-check input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.select-col {
+  width: 1%;
+}
+.select-col input {
+  accent-color: var(--accent);
+  margin: 0;
+  vertical-align: middle;
+}
+
+.sell-table tbody tr.selected {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.sell-table select,
+.sell-table input[type="text"] {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+.sell-table select:focus,
+.sell-table input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.tier-select {
+  font-weight: 600;
+}
+.tier-select.tier-key {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tier-select.tier-run {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.tier-select.tier-unsorted {
+  color: var(--text-muted);
+}
+
+.est-cell {
+  white-space: nowrap;
+}
+.sell-table .money-input {
+  width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sell-table .note-input {
+  width: 100%;
+  min-width: 180px;
+}
+
+.listed-badge {
+  margin-left: 6px;
+  text-decoration: none;
+}
+
+/* Brief confirmation that an inline edit was saved. */
+@keyframes save-flash {
+  from { background: color-mix(in srgb, var(--ok) 22%, transparent); }
+  to { background: transparent; }
+}
+.sell-table tbody tr.save-flash {
+  animation: save-flash 1s ease-out;
+}
+
+/* Actions for the selected rows, pinned to the bottom of the viewport. */
+.bulk-bar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px var(--shadow-menu);
+}
+.bulk-bar[hidden] {
+  display: none;
+}
+.bulk-bar-count {
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: auto;
+}
+.bulk-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.bulk-bar select,
+.bulk-bar input[type="text"] {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+.bulk-bar input[type="text"] {
+  width: 240px;
+}
+.bulk-bar input[hidden] {
+  display: none;
+}
+
+.badge.listed {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+.tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.tab {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.tab:hover {
+  border-color: var(--accent);
+}
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.cell-sub {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.error-text {
+  color: var(--error);
+}
+tr.item-missing td {
+  opacity: 0.75;
+}
+
+.form-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+fieldset.sale-fields {
+  margin: 0;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+fieldset.sale-fields legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pick-box .section-title {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .form-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bulk-bar input[type="text"] {
+    width: 100%;
+  }
+}
+
+/* The pick list prints as a plain checklist. */
+@media print {
+  .sidebar,
+  .hamburger,
+  .sidebar-overlay,
+  .back-link,
+  header.top .btn {
+    display: none !important;
+  }
+  .layout .page {
+    padding: 0;
+    max-width: none;
+  }
+  body,
+  .card {
+    background: #fff;
+    color: #000;
+    box-shadow: none;
+  }
+  .card {
+    border-color: #999;
+  }
+  .pick-box {
+    break-inside: avoid;
+  }
+  .pick-box tr {
+    break-inside: avoid;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

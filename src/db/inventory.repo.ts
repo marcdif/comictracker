@@ -20,7 +20,7 @@ export interface EntryInput {
   copies: number;
 }
 
-type Queryable = Pick<PoolConnection, "query">;
+export type Queryable = Pick<PoolConnection, "query">;
 type EntryRow = InventoryEntry & RowDataPacket;
 type SeriesRow = Series & RowDataPacket;
 
@@ -32,6 +32,16 @@ const ENTRY_SELECT = `
   FROM books b
   JOIN series s ON s.id = b.series_fk`;
 const ENTRY_GROUP = "GROUP BY s.id, s.publisher, s.title, b.issue";
+
+/** The ids of copies in a draft or listed listing — copies that are spoken for. */
+export const ACTIVE_LISTED_BOOK_IDS = `
+  SELECT li.book_fk FROM listing_items li JOIN listings l ON l.id = li.listing_fk
+  WHERE l.status IN ('draft', 'listed') AND li.book_fk IS NOT NULL`;
+
+// When removing some but not all copies of an issue, take the ones that
+// aren't in a listing first, so trimming the count doesn't pull a copy out
+// from under a listing while a free one is still on the shelf.
+const UNLISTED_FIRST = `ORDER BY id IN (${ACTIVE_LISTED_BOOK_IDS}) ASC`;
 
 function normalizeEntry(row: EntryRow): InventoryEntry {
   return {
@@ -70,7 +80,7 @@ export async function listPublishers(): Promise<string[]> {
   return rows.map((r) => r.publisher);
 }
 
-async function withTransaction<T>(fn: (conn: PoolConnection) => Promise<T>): Promise<T> {
+export async function withTransaction<T>(fn: (conn: PoolConnection) => Promise<T>): Promise<T> {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
@@ -122,11 +132,19 @@ async function resolveSeries(conn: Queryable, title: string, publisher: string, 
 }
 
 /** Deletes a series once its last book is gone, mirroring the original ComicTracker's cleanup. */
-async function deleteSeriesIfEmpty(conn: Queryable, seriesId: number): Promise<void> {
+export async function deleteSeriesIfEmpty(conn: Queryable, seriesId: number): Promise<void> {
   await conn.query("DELETE FROM series WHERE id = ? AND NOT EXISTS (SELECT 1 FROM books WHERE series_fk = ?)", [
     seriesId,
     seriesId,
   ]);
+}
+
+/** Drops an issue's sale notes once its last copy is gone. */
+export async function deleteSaleInfoIfEmpty(conn: Queryable, seriesId: number, issue: number): Promise<void> {
+  await conn.query(
+    "DELETE FROM issue_sale_info WHERE series_fk = ? AND issue = ? AND NOT EXISTS (SELECT 1 FROM books WHERE series_fk = ? AND issue = ?)",
+    [seriesId, issue, seriesId, issue]
+  );
 }
 
 async function insertCopies(conn: Queryable, seriesId: number, issue: number, box: string, copies: number): Promise<void> {
@@ -166,11 +184,12 @@ export async function addCopies(input: EntryInput): Promise<InventoryEntry> {
 /** Removes one copy. Returns the updated entry, or null if that was the last copy (or it didn't exist). */
 export async function removeCopy(seriesId: number, issue: number): Promise<{ found: boolean; entry: InventoryEntry | null }> {
   return withTransaction(async (conn) => {
-    const [result] = await conn.query<ResultSetHeader>("DELETE FROM books WHERE series_fk = ? AND issue = ? LIMIT 1", [
-      seriesId,
-      issue,
-    ]);
+    const [result] = await conn.query<ResultSetHeader>(
+      `DELETE FROM books WHERE series_fk = ? AND issue = ? ${UNLISTED_FIRST} LIMIT 1`,
+      [seriesId, issue]
+    );
     if (result.affectedRows === 0) return { found: false, entry: null };
+    await deleteSaleInfoIfEmpty(conn, seriesId, issue);
     await deleteSeriesIfEmpty(conn, seriesId);
     return { found: true, entry: await getEntry(seriesId, issue, conn) };
   });
@@ -181,6 +200,7 @@ export async function deleteEntry(seriesId: number, issue: number): Promise<bool
   return withTransaction(async (conn) => {
     const [result] = await conn.query<ResultSetHeader>("DELETE FROM books WHERE series_fk = ? AND issue = ?", [seriesId, issue]);
     if (result.affectedRows === 0) return false;
+    await deleteSaleInfoIfEmpty(conn, seriesId, issue);
     await deleteSeriesIfEmpty(conn, seriesId);
     return true;
   });
@@ -214,12 +234,27 @@ export async function updateEntry(seriesId: number, issue: number, input: EntryI
       seriesId,
       issue,
     ]);
+    if (isMove) {
+      // The sale notes follow the issue. Clear any stale row at the target
+      // first (the target holds no copies — the clash check above ensures it).
+      await conn.query("DELETE FROM issue_sale_info WHERE series_fk = ? AND issue = ?", [targetSeriesId, input.issue]);
+      await conn.query("UPDATE issue_sale_info SET series_fk = ?, issue = ? WHERE series_fk = ? AND issue = ?", [
+        targetSeriesId,
+        input.issue,
+        seriesId,
+        issue,
+      ]);
+    }
 
     const diff = input.copies - current.copies;
     if (diff > 0) {
       await insertCopies(conn, targetSeriesId, input.issue, input.box, diff);
     } else if (diff < 0) {
-      await conn.query("DELETE FROM books WHERE series_fk = ? AND issue = ? LIMIT ?", [targetSeriesId, input.issue, -diff]);
+      await conn.query(`DELETE FROM books WHERE series_fk = ? AND issue = ? ${UNLISTED_FIRST} LIMIT ?`, [
+        targetSeriesId,
+        input.issue,
+        -diff,
+      ]);
     }
 
     if (targetSeriesId !== seriesId) await deleteSeriesIfEmpty(conn, seriesId);

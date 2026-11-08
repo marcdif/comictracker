@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Listings</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <header class="top">
+        <div>
+          <h1>Listings</h1>
+          <div class="subtitle">Everything you&rsquo;ve put up for sale, and what it sold for.</div>
+        </div>
+        <a class="btn primary" href="/listings/new">+ New listing</a>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="stat-label">Listed now (asking)</div>
+          <div class="stat-value" id="statAsking">&ndash;</div>
+          <div class="stat-sub" id="statAskingSub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Sold (gross)</div>
+          <div class="stat-value" id="statGross">&ndash;</div>
+          <div class="stat-sub" id="statGrossSub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Fees &amp; shipping</div>
+          <div class="stat-value" id="statCosts">&ndash;</div>
+          <div class="stat-sub" id="statCostsSub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Net</div>
+          <div class="stat-value" id="statNet">&ndash;</div>
+          <div class="stat-sub" id="statNetSub"></div>
+        </div>
+      </div>
+
+      <div class="tab-row" id="tabs" role="tablist">
+        <button type="button" class="tab" data-status="active">Active</button>
+        <button type="button" class="tab" data-status="draft">Draft</button>
+        <button type="button" class="tab" data-status="listed">Listed</button>
+        <button type="button" class="tab" data-status="sold">Sold</button>
+        <button type="button" class="tab" data-status="withdrawn">Withdrawn</button>
+        <button type="button" class="tab" data-status="all">All</button>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="inventory-table" id="table" style="display:none">
+            <thead>
+              <tr>
+                <th>Listing</th>
+                <th>Status</th>
+                <th>Channel</th>
+                <th class="num">Copies</th>
+                <th class="num">Estimate</th>
+                <th class="num">Price</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/listings.js"></script>
+</body>
+</html>

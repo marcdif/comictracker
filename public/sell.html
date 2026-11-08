@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Sell</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page page-wide">
+      <header class="top">
+        <div>
+          <h1>Sell</h1>
+          <div class="subtitle">Sort each issue into how it&rsquo;ll be sold, estimate what one copy is worth, and put copies into listings.</div>
+        </div>
+        <a class="btn" href="/listings">Listings &rarr;</a>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+      <div class="success-banner" id="success"></div>
+
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="stat-label">Key issues</div>
+          <div class="stat-value" id="statKey">&ndash;</div>
+          <div class="stat-sub" id="statKeySub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Runs</div>
+          <div class="stat-value" id="statRun">&ndash;</div>
+          <div class="stat-sub" id="statRunSub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Bulk</div>
+          <div class="stat-value" id="statBulk">&ndash;</div>
+          <div class="stat-sub" id="statBulkSub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Unsorted</div>
+          <div class="stat-value" id="statUnsorted">&ndash;</div>
+          <div class="stat-sub" id="statUnsortedSub"></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Sold so far (net)</div>
+          <div class="stat-value" id="statSold">&ndash;</div>
+          <div class="stat-sub" id="statSoldSub"></div>
+        </div>
+      </div>
+
+      <div class="inventory-filters">
+        <input type="search" id="search" placeholder="Search series or publisher&hellip;" autocomplete="off" aria-label="Search" />
+        <div class="multi-select" id="tierFilter" data-all-label="All tiers" data-noun="tiers">
+          <button type="button" class="multi-select-btn" aria-haspopup="true" aria-expanded="false">All tiers</button>
+          <div class="multi-select-panel" hidden></div>
+        </div>
+        <div class="multi-select" id="publisherFilter" data-all-label="All publishers" data-noun="publishers">
+          <button type="button" class="multi-select-btn" aria-haspopup="true" aria-expanded="false">All publishers</button>
+          <div class="multi-select-panel" hidden></div>
+        </div>
+        <div class="multi-select" id="boxFilter" data-all-label="All boxes" data-noun="boxes" data-label-prefix="Box ">
+          <button type="button" class="multi-select-btn" aria-haspopup="true" aria-expanded="false">All boxes</button>
+          <div class="multi-select-panel" hidden></div>
+        </div>
+        <label class="filter-check">
+          <input type="checkbox" id="unlistedOnly" />
+          Only issues with unlisted copies
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="inventory-table sell-table" id="table" style="display:none">
+            <thead id="sortHeader">
+              <tr>
+                <th class="select-col"><input type="checkbox" id="selectAll" aria-label="Select every issue shown" /></th>
+                <th data-sort="publisher"><button type="button" class="sort-btn">Publisher</button></th>
+                <th data-sort="series"><button type="button" class="sort-btn">Series</button></th>
+                <th data-sort="issue" class="num"><button type="button" class="sort-btn">Issue</button></th>
+                <th data-sort="box"><button type="button" class="sort-btn">Box</button></th>
+                <th data-sort="copies" class="num"><button type="button" class="sort-btn">Copies</button></th>
+                <th data-sort="tier"><button type="button" class="sort-btn">Tier</button></th>
+                <th data-sort="value"><button type="button" class="sort-btn">Est. $ per copy</button></th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty" style="display:none"></div>
+        <div class="inventory-footer muted" id="footer" style="display:none"></div>
+      </div>
+
+      <div class="bulk-bar" id="bulkBar" hidden>
+        <div class="bulk-bar-count" id="bulkCount"></div>
+        <div class="bulk-bar-group">
+          <select id="bulkTier" aria-label="Tier for the selected issues">
+            <option value="key">Key</option>
+            <option value="run">Run</option>
+            <option value="bulk" selected>Bulk</option>
+            <option value="">Unsorted</option>
+          </select>
+          <button type="button" class="btn" id="bulkTierBtn">Set tier</button>
+        </div>
+        <div class="bulk-bar-group">
+          <select id="listingTarget" aria-label="Listing to add to"></select>
+          <input type="text" id="newListingTitle" maxlength="128" placeholder="New listing title" aria-label="New listing title" />
+          <select id="copiesMode" aria-label="How many copies of each issue">
+            <option value="one">1 copy of each</option>
+            <option value="all">All unlisted copies</option>
+          </select>
+          <button type="button" class="btn primary" id="addToListingBtn">Add to listing</button>
+        </div>
+        <button type="button" class="btn" id="clearSelectionBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/sell.js"></script>
+</body>
+</html>

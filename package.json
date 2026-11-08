@@ -12,6 +12,7 @@
     "build": "tsc -p . && cp src/db/schema.sql dist/db/schema.sql && find dist -name '*.test.js' -delete",
     "migrate": "tsx src/db/migrate.ts",
     "create-user": "tsx src/createUser.ts",
+    "seed-sale-info": "tsx src/seedSaleInfo.ts",
     "test": "tsx --test $(find src -name '*.test.ts')"
   },
   "dependencies": {

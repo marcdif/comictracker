@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#3558e0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ComicTracker" />
+  <title>ComicTracker — Pick list</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!--SIDEBAR-->
+
+    <div class="page">
+      <header class="top">
+        <div>
+          <h1>Pick list</h1>
+          <div class="subtitle" id="subtitle">Every copy in a draft or listed listing, box by box, so you can pull them in one pass.</div>
+        </div>
+        <button type="button" class="btn primary" id="printBtn">Print</button>
+      </header>
+
+      <div class="error-banner" id="error"></div>
+      <div id="boxes"></div>
+      <div class="card empty-state" id="empty" style="display:none">
+        Nothing to pull. Copies show up here once they're in a draft or listed listing.
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/pick-list.js"></script>
+</body>
+</html>
