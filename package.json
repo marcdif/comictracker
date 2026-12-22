@@ -21,7 +21,7 @@
     "express": "^4.22.3",
     "express-mysql-session": "^3.0.3",
     "express-session": "^1.19.0",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.25.0"
   },
   "devDependencies": {
     "@types/express": "^4.17.25",
