@@ -1,6 +1,9 @@
 ComicTracker
 ===
 
+<img width="2168" height="1306" alt="image" src="https://github.com/user-attachments/assets/29a224b4-e946-4f32-87e5-703cba5c5035" />
+
+
 A web app for cataloging a comic book collection, backed by a MySQL/MariaDB database. Node + Express + TypeScript
 on the server, plain HTML/CSS/JS in the browser. It uses the same architecture and look as TrackPad.
 
